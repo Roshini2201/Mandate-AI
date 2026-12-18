@@ -7,15 +7,14 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /healthz
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # "mock" runs fully offline with the built-in checkout simulator (no keys needed).
+      # Switch to "sandbox" and add PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET for real PayPal sandbox orders.
       - key: PAYPAL_MODE
-        value: sandbox
-      - key: PAYPAL_CLIENT_ID
-        sync: false
-      - key: PAYPAL_CLIENT_SECRET
-        sync: false
+        value: mock
+      # Optional: without it the demo uses a scripted agent.
       - key: ANTHROPIC_API_KEY
-        sync: false
-      - key: PUBLIC_BASE_URL
         sync: false
       - key: VAULT_ENABLED
         value: "false"

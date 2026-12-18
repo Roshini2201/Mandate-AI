@@ -29,7 +29,12 @@ class Settings:
     # Saving the buyer's PayPal wallet requires "Save payment methods" to be enabled
     # for the sandbox app. Off by default: every order then goes through PayPal approval.
     vault_enabled: bool = _bool("VAULT_ENABLED", False)
-    public_base_url: str = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+    # On Render, RENDER_EXTERNAL_URL is set automatically to the public https URL.
+    public_base_url: str = (
+        os.getenv("PUBLIC_BASE_URL")
+        or os.getenv("RENDER_EXTERNAL_URL")
+        or "http://localhost:8000"
+    ).rstrip("/")
     currency: str = os.getenv("CURRENCY", "USD")
     brand_name: str = os.getenv("BRAND_NAME", "Mandate Demo Store")
 
