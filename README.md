@@ -1,6 +1,8 @@
-# Mandate for PayPal
+# Mandate AI
 
 **Let an AI agent shop for you with PayPal, and give it a budget it cannot talk its way out of.**
+
+🚀 **Live demo:** [mandate-paypal.onrender.com](https://mandate-paypal.onrender.com) (free hosting: the first load after a quiet period can take up to a minute)
 
 You sign a spending mandate once: how much, on what, until when, and the amount above which you want to approve personally. The agent can then search, compare and buy. Every purchase goes through a gateway that checks it against your signed mandate before PayPal is ever called. A prompt-injected agent can still be fooled, but it cannot spend outside the mandate.
 
@@ -107,8 +109,8 @@ With `--llm`, the report also runs the real model on poisoned product pages and 
 Requires Python 3.11+.
 
 ```bash
-git clone https://github.com/Roshini2201/Paypal.git
-cd Paypal
+git clone https://github.com/Roshini2201/Mandate-AI.git
+cd Mandate-AI
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 cp .env.example .env
@@ -254,7 +256,7 @@ The policy tests include a Hypothesis property test: across hundreds of random p
 
 ## Deploy
 
-**Render:** `render.yaml` is included. Create a Blueprint from the repo, then set `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `ANTHROPIC_API_KEY` and `PUBLIC_BASE_URL` (your Render URL, used for PayPal redirects). The free plan's disk is temporary, so data resets on redeploy.
+**Render (live at [mandate-paypal.onrender.com](https://mandate-paypal.onrender.com)):** `render.yaml` is included. Create a Blueprint from the repo and it deploys in offline mock mode with no keys needed; the public URL is picked up automatically from `RENDER_EXTERNAL_URL`. To use the real PayPal sandbox, set `PAYPAL_MODE=sandbox` plus `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET`; add `ANTHROPIC_API_KEY` for the live LLM agent. The free plan's disk is temporary, so data resets on redeploy.
 
 **Docker:**
 
